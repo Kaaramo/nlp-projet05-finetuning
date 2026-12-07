@@ -4,7 +4,7 @@ Plan : `docs/superpowers/plans/2026-12-07-sprint-1-socle.md`
 
 - [x] Tâche 1 : dépôt local et métadonnées (écrite, non testée)
 - [x] Tâche 2 : configuration des expériences (écrite, non testée)
-- [ ] Tâche 3 : chemins Drive et résultats
+- [x] Tâche 3 : chemins Drive et résultats (écrite, non testée)
 - [ ] Tâche 4 : environnement, carte de session, préparation Colab
 - [ ] Tâche 5 : fixtures de test partagées
 - [ ] Tâche 6 : cellule d'amorce et notebook 00
