@@ -54,3 +54,28 @@ L'entrée est l'instruction suivie du dialogue, la cible est le résumé de réf
 ### Séparation et fuite
 
 La séparation officielle n'est pas étanche. 33 dialogues de validation et 1 dialogue de test se retrouvent tels quels dans le train, et en comparant les dialogues par similarité (TF-IDF sur des morceaux de 3 à 5 caractères, cosinus de 0,85 ou plus), 108 dialogues de validation et 7 de test ont un quasi-double dans le train ; à la lecture, ce sont les mêmes conversations à la casse ou aux espaces près. Sans correction, la sélection du meilleur checkpoint et l'évaluation finale auraient récompensé la mémorisation. J'ai retiré ces 114 dialogues du train (jamais de la validation ni du test) : il passe à 12 346 dialogues. La validation sert à choisir le checkpoint, le test n'est utilisé qu'une fois par modèle.
+
+## 3. Le fine-tuning améliore-t-il les résumés ?
+
+### Le protocole
+
+J'ai affiné le modèle entier sur trois quantités de données tirées du train nettoyé : 10 % (1 235 dialogues), 30 % (3 704) et 100 % (12 346). Les sous-ensembles sont emboîtés : pour une même graine, les 10 % sont inclus dans les 30 %. Tout le reste est identique d'une expérience à l'autre : modèle, consigne, longueurs maximales, optimiseur AdamW à 3e-4, lots de 16, échauffement de 5 %, fp32. À chaque époque, je mesure la perte et le ROUGE-L sur la validation ; le meilleur checkpoint est rechargé à la fin, puis évalué sur le test avec les réglages de génération de la baseline. Moins il y a de données, plus il y a d'époques (8, 5 et 3), pour que chaque run ait assez de pas pour atteindre son plateau : je compare ainsi le meilleur résultat obtenu avec chaque quantité, pas des runs de même durée. Pour mesurer l'effet du hasard (tirage des exemples, ordre), 10 % et 30 % ont deux graines ; 100 % n'en a qu'une, faute de budget.
+
+### Les résultats
+
+| Expérience | Dialogues | Meilleure époque | Durée | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|---|---|---|---|---|---|---|
+| Baseline | 0 | - | - | 20,1 | 6,8 | 18,0 |
+| 10 %, graine 42 | 1 235 | 4 / 8 | 11 min | 45,1 | 20,4 | 37,0 |
+| 10 %, graine 43 | 1 235 | 8 / 8 | 11 min | 46,1 | 21,5 | 38,4 |
+| 30 %, graine 42 | 3 704 | 3 / 5 | 15 min | 47,3 | 22,4 | 39,2 |
+| 30 %, graine 43 | 3 704 | 2 / 5 | 18 min | 46,2 | 22,0 | 38,8 |
+| 100 %, graine 42 | 12 346 | 2 / 3 | 26 min | 46,6 | 22,7 | 39,1 |
+
+(Test, 500 dialogues, trois références.)
+
+Trois constats. Le saut principal est immédiat : avec 1 235 exemples, le ROUGE-L passe de 18 à 37-38, et le ROUGE-2, qui compte les paires de mots communes, triple. Le gain ralentit ensuite : 30 % ajoute environ un point, et 100 % n'ajoute plus rien de visible par rapport à 30 %. Enfin, l'écart entre deux graines à quantité égale (1,4 point à 10 %, 0,4 point à 30 %) est du même ordre que l'écart entre 30 % et 100 % : je ne peux pas affirmer que les données complètes font mieux que 30 %.
+
+### Quand l'entraînement n'aide plus
+
+Le ROUGE-L de validation monte vite puis plafonne : à 10 %, il passe de 33,0 à 34,7 en quatre époques puis oscille ; à 30 % et 100 %, le meilleur point arrive dès la deuxième ou troisième époque. La perte de validation suit le même chemin. Au-delà, la perte d'entraînement continue de baisser sans gain en validation : le modèle commence à apprendre ses exemples plutôt que la tâche. Seul le run 10 % à la graine 43 progresse encore à sa dernière époque, de très peu (34,98 puis 35,03).
