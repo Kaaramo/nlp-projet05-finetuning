@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dialsum"
+version = "0.1.0"
+description = "Résumé de dialogues : fine-tuning complet et LoRA de FLAN-T5 sur DialogSum"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "numpy"]
+
+[project.optional-dependencies]
+ml = ["torch", "transformers", "datasets", "evaluate", "peft", "accelerate", "rouge_score"]
+dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E401", "E402"]
+
+[tool.mypy]
+files = ["src"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: télécharge depuis le Hub Hugging Face"]

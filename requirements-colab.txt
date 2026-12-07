@@ -1,0 +1,10 @@
+# torch est celui du noyau Colab : ne pas l'ajouter ici.
+transformers
+datasets
+evaluate
+peft
+accelerate
+rouge_score
+bert_score
+pyyaml
+scikit-learn
