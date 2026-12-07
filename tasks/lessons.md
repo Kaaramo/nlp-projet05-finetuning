@@ -23,3 +23,9 @@ Règle : les notebooks de ce projet s'ouvrent dans Colab sur le navigateur, depu
 ## 07/12/2026 : une cellule à la fois
 
 Karamo : « faut pas tout exécuter en même temps ». On exécute une cellule, on lit sa sortie, puis la suivante.
+
+## 07/12/2026 : un projet de cours se fait en notebooks, pas en sprints
+
+J'ai appliqué au projet la méthode des produits (SPEC, user stories, feuille de route, plans par sprint, paquet Python). Karamo : « on est très très lent ; d'habitude je lis les consignes, je mets ce qu'il faut dans mes notebooks, je les exécute ».
+
+Règle : un projet académique se fait en notebooks autonomes qui suivent l'énoncé, exécutés pour de vrai ; pas de SPEC, de sprints ni de paquet.
