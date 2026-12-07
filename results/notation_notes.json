@@ -1,0 +1,482 @@
+{
+ "D01-A": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D01-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D01-C": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D01-D": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D02-A": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 3,
+  "concision": 2
+ },
+ "D02-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D02-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D02-D": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D03-A": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 2
+ },
+ "D03-B": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D03-C": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D03-D": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D04-A": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D04-B": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D04-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D04-D": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D05-A": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D05-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D05-C": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D05-D": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D06-A": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D06-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D06-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D06-D": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D07-A": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 2
+ },
+ "D07-B": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D07-C": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D07-D": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D08-A": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D08-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D08-C": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D08-D": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D09-A": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D09-B": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D09-C": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D09-D": {
+  "fidélité": 1,
+  "couverture": 3,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D10-A": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D10-B": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D10-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D10-D": {
+  "fidélité": 2,
+  "couverture": 3,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D11-A": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D11-B": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D11-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D11-D": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D12-A": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D12-B": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D12-C": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D12-D": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D13-A": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D13-B": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D13-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D13-D": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D14-A": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D14-B": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D14-C": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D14-D": {
+  "fidélité": 3,
+  "couverture": 3,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D15-A": {
+  "fidélité": 1,
+  "couverture": 3,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D15-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D15-C": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D15-D": {
+  "fidélité": 2,
+  "couverture": 3,
+  "attribution": 3,
+  "concision": 3
+ },
+ "D16-A": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D16-B": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D16-C": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D16-D": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D17-A": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D17-B": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D17-C": {
+  "fidélité": 2,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D17-D": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D18-A": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 1
+ },
+ "D18-B": {
+  "fidélité": 3,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D18-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ },
+ "D18-D": {
+  "fidélité": 1,
+  "couverture": 3,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D19-A": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 1
+ },
+ "D19-B": {
+  "fidélité": 3,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D19-C": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 3
+ },
+ "D19-D": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D20-A": {
+  "fidélité": 1,
+  "couverture": 2,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D20-B": {
+  "fidélité": 1,
+  "couverture": 1,
+  "attribution": 2,
+  "concision": 3
+ },
+ "D20-C": {
+  "fidélité": 2,
+  "couverture": 3,
+  "attribution": 1,
+  "concision": 2
+ },
+ "D20-D": {
+  "fidélité": 2,
+  "couverture": 2,
+  "attribution": 2,
+  "concision": 2
+ }
+}
