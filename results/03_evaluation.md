@@ -42,3 +42,35 @@ Le bootstrap mesure l'incertitude due au choix des 500 dialogues de test, pas ce
 | Tronqués (> 512 jetons) | 13 | 9,5 | 26,7 | 32,4 | 33,2 |
 
 Tous les modèles perdent environ 7 points du tiers le plus court au tiers le plus long. Les groupes 3 locuteurs (4 dialogues) et tronqués (13) sont trop petits pour conclure.
+
+## Notation à l'aveugle (20 dialogues de test, 4 résumés chacun)
+
+Tirage : graine 7, les 4 dialogues à 3 locuteurs et 2 dialogues tronqués forcés, le reste au hasard. Résumés mélangés et nommés A à D, clé lue après la notation. **Annotateur unique et automatique** (un modèle de langue, à la demande de l'auteur), pas un humain : ces notes donnent une tendance, pas une mesure humaine. Grille du notebook 3, de 1 à 3 ; conventions dans `docs/decisions.md`. Notes : `results/notation_notes.json` ; tableau complet : `results/notation_resultats.csv`.
+
+| Système | Fidélité | Couverture | Attribution | Concision | ROUGE-L moyen sur ces 20 |
+|---|---|---|---|---|---|
+| Baseline | 1,75 | 1,10 | 1,95 | 2,50 | 16,6 |
+| FT 10 % (ft-10-s42) | 1,45 | 1,65 | 1,55 | 2,35 | 33,5 |
+| FT 100 % | 1,50 | 2,00 | 1,75 | 2,25 | 37,6 |
+| LoRA 100 % | 1,50 | 1,90 | 1,85 | 2,35 | 35,7 |
+
+Part des notes à 1 (erreur nette), en % :
+
+| Système | Fidélité | Couverture | Attribution | Concision |
+|---|---|---|---|---|
+| Baseline | 35 | 90 | 5 | 25 |
+| FT 10 % | 55 | 45 | 60 | 10 |
+| FT 100 % | 70 | 15 | 50 | 15 |
+| LoRA 100 % | 60 | 20 | 40 | 15 |
+
+Résumés sans erreur nette (fidélité et attribution ≥ 2) et qui couvrent l'issue (couverture ≥ 2), sur 20 : baseline 1, FT 10 % 4, FT 100 % 5, LoRA 100 % 7. La baseline commet rarement d'erreur (13 résumés sur 20 sans erreur nette) parce qu'elle ne résume pas : elle recopie une réplique.
+
+Corrélation de Spearman entre ROUGE-L et chaque critère, sur les 80 résumés : couverture +0,62 (p < 0,001) ; fidélité +0,03 (p = 0,79) ; attribution +0,10 (p = 0,40) ; concision +0,12 (p = 0,29). Sur les 60 résumés des modèles affinés seuls : fidélité +0,35, couverture +0,43, attribution +0,31, concision +0,34 (p < 0,02 pour les quatre).
+
+Désaccords : sur les 20 résumés du quart supérieur en ROUGE-L (≥ 37,3), 12 ont une note de 1 en fidélité ou en attribution. Aucun résumé du quart inférieur n'obtient 3 partout. Exemples affichés par le notebook :
+- D01, FT 10 %, ROUGE-L 42,5 : « #Por1# thinks she's pregnant because she was away the first week of February », c'est l'homme qui était absent ; l'issue (l'enfant n'est pas de lui) manque.
+- D03, LoRA, 39,0 : « #Person2# orders a French Garden Restaurant and drinks bottled water, juice, and Coke », il commande une bouteille d'eau, un sandwich et une soupe.
+- D04, FT 10 % (41,5) et FT 100 % (39,2) : « Mark calls Mark » et « Mark calls Jill… didn't come to David's birthday party », c'est Jill qui appelle et Mark était à la fête.
+- D09, FT 100 %, 51,9 (le meilleur score du tirage) : il fait dire à #Person1# que l'anglais de #Person2# suffit, et affirme qu'il ne sait pas lire ni écrire l'anglais.
+
+Lecture : ROUGE-L suit la couverture (les mots de l'issue sont là) mais ne voit ni les faits inventés ni les rôles inversés, qui sont l'erreur principale des modèles affinés. LoRA a le moins d'erreurs d'attribution dans ce tirage ; l'écart avec FT 100 % (8 résumés contre 10 à 1 en attribution) porte sur 20 dialogues et un seul annotateur, il ne suffit pas pour conclure.
