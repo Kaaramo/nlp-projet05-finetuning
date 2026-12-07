@@ -5,7 +5,7 @@
 
 ## Pourquoi cinq sprints
 
-Le découpage suit trois contraintes. Chaque sprint se prouve par l'exécution de son notebook sur Colab (projet académique : pas de suite de tests). Chaque sprint ne doit dépendre que de sprints déjà terminés. Et le risque le plus incertain passe en premier : la chaîne VS Code, Colab, GitHub privé et Drive n'a jamais tourné, donc elle est prouvée seule avant que la moindre expérience en dépende.
+Le découpage suit trois contraintes. Chaque sprint se prouve par l'exécution de son notebook sur Colab (projet académique : pas de suite de tests). Chaque sprint ne doit dépendre que de sprints déjà terminés. Et le risque le plus incertain passe en premier : la chaîne VS Code, Colab, GitHub et Drive n'a jamais tourné, donc elle est prouvée seule avant que la moindre expérience en dépende.
 
 Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même code d'entraînement (une option `method`) et le même protocole : ils forment un seul sprint, sinon le second ne ferait que rejouer le premier avec un paramètre. À l'inverse, l'évaluation finale et le rapport sont séparés, parce que la notation humaine en aveugle doit être terminée avant d'écrire la moindre conclusion.
 
