@@ -4,4 +4,4 @@ Adaptation de FLAN-T5 au résumé de conversations (jeu DialogSum), avec une com
 
 ## Session Colab
 
-Chaque notebook commence par la cellule d'amorce, dont le texte de référence est `notebooks/amorce_cellule.py`. Elle monte Google Drive, demande un jeton GitHub en lecture seule (jamais enregistré), récupère ce dépôt, installe les dépendances de `requirements-colab.txt` et affiche la carte de session (GPU, versions, commit). Les modèles et les résultats sont écrits dans `MyDrive/nlp-projet05/`.
+Chaque notebook commence par la cellule d'amorce, dont le texte de référence est `notebooks/amorce_cellule.py`. Elle monte Google Drive, récupère ce dépôt public, installe les dépendances de `requirements-colab.txt` et affiche la carte de session (GPU, versions, commit). Les modèles et les résultats sont écrits dans `MyDrive/nlp-projet05/`.

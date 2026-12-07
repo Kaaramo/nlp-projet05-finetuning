@@ -73,7 +73,7 @@ Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture
 
 | # | Livrable | Fichier(s) | Description |
 |---|----------|-----------|-------------|
-| 4.1 | Dépôt GitHub privé | `Kaaramo/nlp-projet05-finetuning` (nom proposé) | Code, configs, notebooks, rapport ; cloné dans Colab à chaque session |
+| 4.1 | Dépôt GitHub public | `Kaaramo/nlp-projet05-finetuning` (nom proposé) | Code, configs, notebooks, rapport ; cloné dans Colab à chaque session |
 | 4.2 | Paquet Python | `src/dialsum/` | Toute la logique : données, prompts, génération, entraînement, métriques, ressources, évaluation humaine |
 | 4.3 | Configurations | `configs/*.yaml` | Une config par expérience (baseline, ft-10-s42, ft-10-s43, ft-30-s42, ft-30-s43, ft-100-s42, lora-100-s42) |
 | 4.4 | Amorce de session | `notebooks/amorce_cellule.py` (première cellule de chaque notebook) + `src/dialsum/colab.py` | Montage Drive, clone du dépôt, installation, vérification GPU, carte d'environnement |
@@ -90,17 +90,14 @@ Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture
 
 ### 5.1 Amorce de session Colab (`notebooks/amorce_cellule.py`)
 
-Toute session commence par la même cellule, identique dans les quatre notebooks. Son texte de référence est `notebooks/amorce_cellule.py` ; un test vérifie que la première cellule de chaque notebook lui est identique. Elle monte Drive, demande le jeton, clone le dépôt (ou fait un `pull` s'il est déjà cloné dans la session), retire le jeton de l'URL distante, installe `requirements-colab.txt` puis le paquet, et appelle `dialsum.colab.prepare_session`, qui vérifie le GPU avant d'écrire quoi que ce soit sur Drive, crée les dossiers et affiche la carte de session.
+Toute session commence par la même cellule, identique dans les quatre notebooks. Son texte de référence est `notebooks/amorce_cellule.py`. Elle monte Drive, clone le dépôt public (ou fait un `pull` s'il est déjà cloné dans la session), installe `requirements-colab.txt` puis le paquet, et appelle `dialsum.colab.prepare_session`, qui vérifie le GPU avant d'écrire quoi que ce soit sur Drive, crée les dossiers et affiche la carte de session.
 
 | Événement | Comportement attendu |
 |-----------|---------------------|
 | GPU présent | `session_card()` affiche le nom du GPU, sa mémoire, les versions de torch, transformers, datasets, evaluate, peft, accelerate, le commit git cloné |
 | Aucun GPU | `session_card()` lève `RuntimeError("Aucun GPU CUDA : recrée le serveur Colab avec un GPU (Select Kernel > Colab > New Colab Server > GPU).")` |
 | Drive non monté | `dialsum.paths.drive_root()` lève `RuntimeError("Google Drive n'est pas monté sur /content/drive.")` |
-| Jeton refusé | le `git clone` échoue avec son message d'origine, rien n'est écrit |
 | Dossier projet sur Drive absent | `drive_root()` crée `MyDrive/nlp-projet05/` et ses sous-dossiers `runs/`, `cache/`, `human_eval/` |
-
-Le jeton n'est jamais affiché, jamais écrit dans un fichier, jamais conservé dans une sortie de cellule.
 
 ### 5.2 Profil des données (Q2)
 
@@ -305,11 +302,11 @@ Rapport court en français (hypothèse §17), organisé en cinq parties qui repr
 
 ## 7. Stockage et circulation des fichiers
 
-Décidé le 7 décembre 2026 : dépôt GitHub privé + dossier Google Drive.
+Décidé le 7 décembre 2026 : dépôt GitHub public (privé au départ, rendu public le même jour pour se passer de jeton) + dossier Google Drive.
 
 | Quoi | Où | Comment ça circule |
 |------|----|--------------------|
-| Code, configs, notebooks, tests, rapport | dépôt GitHub privé | édité en local, commité en local ; chaque poussée sur demande écrite de Karamo ; cloné en lecture dans Colab |
+| Code, configs, notebooks, rapport | dépôt GitHub public | édité en local, commité en local ; chaque poussée sur demande écrite de Karamo ; cloné en lecture dans Colab |
 | Modèles, checkpoints, adaptateurs | `MyDrive/nlp-projet05/runs/{run_id}/` | écrits par Colab, jamais commités |
 | Métriques, historiques, prédictions, ressources | `MyDrive/nlp-projet05/runs/{run_id}/` | copiés vers `results/` du dépôt local en fin de sprint (téléchargement Drive, avec l'accord de Karamo) |
 | Fiche de notation humaine | `MyDrive/nlp-projet05/human_eval/` | remplie par Karamo, copiée vers `results/sprint04/` |
@@ -414,7 +411,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 
 | Aspect | Mesure | Implémentation |
 |--------|--------|----------------|
-| Jeton GitHub | jeton à grain fin, lecture seule sur ce seul dépôt, saisi par Karamo | `getpass`, supprimé après le clone, jamais dans une sortie |
+| Accès au dépôt | dépôt public, cloné sans jeton | aucun secret dans le dépôt ni dans les notebooks |
 | Jeton Hugging Face | non requis (modèle et jeu publics) | aucun |
 | Fichiers lourds | jamais commités | `.gitignore` : `runs/`, `*.safetensors`, `*.bin`, `cache/` |
 | Données | jamais commitées | rechargées depuis le Hub, cache sur Drive |
@@ -476,7 +473,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 
 ### 13.1 Sprint 1 : socle et environnement
 
-- [ ] Le dépôt privé existe, son premier historique ne contient aucune mention d'assistant
+- [ ] Le dépôt existe, son premier historique ne contient aucune mention d'assistant
 - [ ] La cellule d'amorce monte Drive, clone, installe et affiche la carte de session sur un T4 ; elle échoue avec le message prévu sans GPU
 - [ ] `MyDrive/nlp-projet05/` existe avec `runs/`, `cache/`, `human_eval/`
 - [ ] `requirements-colab.txt` fige les versions relevées sur le noyau
@@ -523,7 +520,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 - [ ] Le README permet de rejouer n'importe quelle expérience et de générer un résumé avec le modèle retenu, chargement de l'adaptateur compris
 - [ ] `ft-10-s42` rejoué depuis une session neuve en suivant le README donne des métriques proches du run d'origine ; l'écart est écrit
 - [ ] Le rapport suit Q1 à Q5, dit quel modèle est retenu, pourquoi, et ce qui manque comme preuve
-- [ ] Le dépôt final ne contient ni mention d'assistant, ni jeton, ni fichier lourd
+- [ ] Le dépôt final ne contient ni mention d'assistant, ni secret, ni fichier lourd
 
 ### 13.7 Qualité technique (tous sprints)
 

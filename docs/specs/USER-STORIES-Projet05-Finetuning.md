@@ -10,7 +10,7 @@
 
 Karamo est en troisième année de BDAI. Le projet 05 du cours de NLP lui demande de prendre un petit modèle de langue, de lui apprendre à résumer des conversations, puis de dire honnêtement si ça a servi à quelque chose. Le piège est connu : un modèle affiné écrit des résumés plus fluides, ROUGE monte de quelques points, et on conclut trop vite. Or un résumé fluide peut dire que Tom a accepté ce que Jane a refusé.
 
-Karamo n'a pas de carte graphique sur son PC. Il travaille dans VS Code, branché sur un serveur Colab avec un GPU T4 qui disparaît dès que la session se ferme. Son code vit dans un dépôt GitHub privé, ses modèles et ses résultats dans un dossier Google Drive. Chaque session commence donc à vide, et chaque expérience doit pouvoir être rejouée telle quelle.
+Karamo n'a pas de carte graphique sur son PC. Il travaille dans VS Code, branché sur un serveur Colab avec un GPU T4 qui disparaît dès que la session se ferme. Son code vit dans un dépôt GitHub public, ses modèles et ses résultats dans un dossier Google Drive. Chaque session commence donc à vide, et chaque expérience doit pouvoir être rejouée telle quelle.
 
 Derrière lui, il y a le correcteur. Il lira un rapport court, ouvrira peut-être le dépôt, relancera une expérience. Il ne cherche pas un gros score ; il cherche un raisonnement qu'on peut suivre et des preuves qu'on peut vérifier.
 
@@ -34,7 +34,7 @@ Avant de toucher au moindre poids, Karamo doit savoir sur quoi il travaille : un
 
 **Scénario :**
 
-Mardi soir, Karamo ouvre `01_donnees_et_baseline.ipynb` dans VS Code et choisit son serveur Colab GPU. Il lance la première cellule. Une fenêtre lui demande d'autoriser Drive ; il accepte. Un champ masqué affiche « Jeton GitHub (lecture seule) : » ; il colle son jeton, rien ne s'affiche. Le dépôt se clone, `pip` installe les versions figées. Moins de deux minutes plus tard, la carte de session apparaît : « GPU : Tesla T4, 15,0 Go », les versions de torch, transformers, peft, et le commit `a3f9c21` cloné. Il pense : « Je sais exactement sur quoi tourne ce que je vais mesurer. »
+Mardi soir, Karamo ouvre `01_donnees_et_baseline.ipynb` dans VS Code et choisit son serveur Colab GPU. Il lance la première cellule. Une fenêtre lui demande d'autoriser Drive ; il accepte. Le dépôt se clone, `pip` installe les versions figées. Moins de deux minutes plus tard, la carte de session apparaît : « GPU : Tesla T4, 15,0 Go », les versions de torch, transformers, peft, et le commit `a3f9c21` cloné. Il pense : « Je sais exactement sur quoi tourne ce que je vais mesurer. »
 
 Une autre fois, il a créé le serveur sans GPU par erreur. La cellule s'arrête net : « Aucun GPU CUDA : recrée le serveur Colab avec un GPU (Select Kernel > Colab > New Colab Server > GPU). »
 
@@ -42,7 +42,7 @@ Une autre fois, il a créé le serveur sans GPU par erreur. La cellule s'arrête
 
 - La même cellule d'amorce ouvre les quatre notebooks
 - Drive est monté sur `/content/drive` ; `MyDrive/nlp-projet05/` et ses sous-dossiers sont créés s'ils manquent
-- Le jeton est saisi par `getpass`, supprimé après le clone, absent de toute sortie de cellule
+- Le dépôt public est cloné sans jeton, ou mis à jour par `pull` si la cellule est relancée
 - Les dépendances viennent de `requirements-colab.txt`
 - `session_card()` affiche GPU, mémoire, versions et commit
 - Sans GPU, `RuntimeError` avec le message exact prévu dans la SPEC §5.1

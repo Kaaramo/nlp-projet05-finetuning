@@ -35,7 +35,7 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 
 **Ce qui est construit.**
 
-- Le dépôt GitHub privé `Kaaramo/nlp-projet05-finetuning` (création annoncée puis faite avec ton accord), `.gitignore`, `pyproject.toml` (paquet `dialsum`).
+- Le dépôt GitHub public `Kaaramo/nlp-projet05-finetuning` (création annoncée puis faite avec ton accord), `.gitignore`, `pyproject.toml` (paquet `dialsum`).
 - `src/dialsum/config.py` : dataclasses et `load_config` avec ses refus.
 - `src/dialsum/paths.py` : racine Drive, dossiers de runs.
 - `src/dialsum/env.py` : `session_card()`, `seed_everything()`, carte d'environnement d'un run.
@@ -43,7 +43,7 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 - `configs/generation.yaml`, `configs/baseline.yaml`.
 - `docs/decisions.md` complété, `README.md` (squelette : installation, amorce).
 
-**Ce que tu fais.** Créer un jeton GitHub à grain fin, en lecture seule sur ce dépôt. Exécuter le notebook 00 sur un serveur GPU, autoriser Drive, saisir le jeton, enregistrer.
+**Ce que tu fais.** Autoriser Google Drive quand la première cellule le demande ; je lance le notebook 00 et je lis ses sorties.
 
 **Terminé quand.**
 
@@ -143,7 +143,7 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 
 - La reproduction de contrôle donne des métriques proches du run d'origine, l'écart est écrit.
 - Le rapport couvre les cinq questions avec profil, comparaisons, courbes, ressources et sorties annotées, et dit quel modèle est retenu, pourquoi et ce qui manque.
-- Le dépôt final ne contient aucune mention d'assistant, aucun jeton, aucun fichier lourd.
+- Le dépôt final ne contient aucune mention d'assistant, aucun secret, aucun fichier lourd.
 
 ---
 
