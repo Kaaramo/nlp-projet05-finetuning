@@ -1,18 +1,6 @@
 # Projet 05 : résumé de dialogues par fine-tuning
 
-Adaptation de FLAN-T5 au résumé de conversations (jeu DialogSum), avec une comparaison entre le modèle d'origine, le fine-tuning complet sur différentes quantités de données et LoRA. Les expériences tournent sur Google Colab (GPU T4) ; le code est vérifié en local sur CPU.
-
-## Installation locale (vérification sur CPU)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install --upgrade pip
-.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-.venv\Scripts\ruff check .
-.venv\Scripts\mypy
-.venv\Scripts\pytest
-```
+Adaptation de FLAN-T5 au résumé de conversations (jeu DialogSum), avec une comparaison entre le modèle d'origine, le fine-tuning complet sur différentes quantités de données et LoRA. Les expériences tournent sur Google Colab (GPU T4).
 
 ## Session Colab
 

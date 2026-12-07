@@ -63,7 +63,7 @@ Le cahier détaillé est dans `docs/specs/USER-STORIES-Projet05-Finetuning.md`.
 
 Le détail de chaque sprint (ce qui est construit, ce que fait Karamo, quand il est terminé) est dans `docs/sprints/ROADMAP.md`.
 
-Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture du lot, vérification d'un seul bloc (ruff, mypy, pytest en local sur CPU), puis exécution des notebooks sur Colab GPU. Les notebooks sont minces : ils appellent le paquet `dialsum` et affichent les résultats, ils ne contiennent pas de logique.
+Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture du lot, puis exécution des notebooks sur Colab GPU. Projet académique : pas de suite de tests ; la preuve est l'exécution des notebooks, sorties enregistrées. Les notebooks sont minces : ils appellent le paquet `dialsum` et affichent les résultats, ils ne contiennent pas de logique.
 
 **Persona principal :** Karamo, étudiant en BDAI3, qui conduit les expériences depuis VS Code sur un noyau Colab. **Persona secondaire :** le correcteur, qui relit le rapport et rejoue le code.
 
@@ -78,8 +78,7 @@ Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture
 | 4.3 | Configurations | `configs/*.yaml` | Une config par expérience (baseline, ft-10-s42, ft-10-s43, ft-30-s42, ft-30-s43, ft-100-s42, lora-100-s42) |
 | 4.4 | Amorce de session | `notebooks/amorce_cellule.py` (première cellule de chaque notebook) + `src/dialsum/colab.py` | Montage Drive, clone du dépôt, installation, vérification GPU, carte d'environnement |
 | 4.5 | Notebooks d'expérience | `notebooks/01` à `04` | Un par sprint, exécutés sur Colab GPU, sorties conservées dans le `.ipynb` |
-| 4.6 | Tests | `tests/` | pytest sur CPU avec un T5 miniature, sans réseau autre que le Hub |
-| 4.7 | Dépendances figées | `requirements-colab.txt`, `requirements-dev.txt` | Versions relevées sur le noyau Colab au Sprint 1 |
+| 4.7 | Dépendances figées | `requirements-colab.txt` | Versions relevées sur le noyau Colab au Sprint 1 |
 | 4.8 | README de reproduction | `README.md` | Environnement, versions, commandes, chargement du modèle ou de l'adaptateur retenu |
 | 4.9 | Journal des décisions | `docs/decisions.md` | Chaque choix d'expérience avec son motif et sa date |
 | 4.10 | Résultats exportés | `results/` | Petits fichiers ramenés de Drive pour le rapport : `metrics.json`, `log_history.json`, `predictions.jsonl`, `resources.json`, figures |
@@ -417,7 +416,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 |--------|--------|----------------|
 | Jeton GitHub | jeton à grain fin, lecture seule sur ce seul dépôt, saisi par Karamo | `getpass`, supprimé après le clone, jamais dans une sortie |
 | Jeton Hugging Face | non requis (modèle et jeu publics) | aucun |
-| Fichiers lourds | jamais commités | `.gitignore` : `runs/`, `*.safetensors`, `*.bin`, `cache/`, `.venv/` |
+| Fichiers lourds | jamais commités | `.gitignore` : `runs/`, `*.safetensors`, `*.bin`, `cache/` |
 | Données | jamais commitées | rechargées depuis le Hub, cache sur Drive |
 | Anonymat de la grille | clé séparée de la fiche | `key.json` lu après notation seulement |
 | Messages de commit | aucune mention d'assistant | contrôle `grep -icE 'co-authored|claude|assistant|generated with'` à 0 avant chaque commit |
@@ -436,7 +435,6 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 | peft | LoRA |
 | accelerate | requis par le Trainer |
 | pandas, matplotlib, scikit-learn, pyyaml | profil, figures, TF-IDF, configs |
-| pytest, ruff, mypy | vérification locale |
 | Google Colab dans VS Code (extension `google.colab`), GPU T4 | exécution |
 
 ---
@@ -447,8 +445,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 .
 ├── README.md
 ├── requirements-colab.txt
-├── requirements-dev.txt
-├── pyproject.toml                 ← config ruff, mypy, pytest ; paquet dialsum
+├── pyproject.toml                 ← paquet dialsum
 ├── configs/
 │   ├── generation.yaml
 │   ├── baseline.yaml
@@ -464,10 +461,6 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 │   ├── 02_finetuning_complet.ipynb
 │   ├── 03_lora.ipynb
 │   └── 04_evaluation_finale.ipynb
-├── tests/
-│   ├── conftest.py                ← T5 miniature, jeu synthétique de 12 dialogues
-│   ├── test_config.py  test_data.py  test_prompts.py  test_metrics.py
-│   ├── test_resources.py  test_human_eval.py  test_train_smoke.py
 ├── results/sprint02/ … sprint04/
 ├── report/
 ├── docs/
@@ -534,9 +527,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 
 ### 13.7 Qualité technique (tous sprints)
 
-- [ ] `ruff check .` : 0 erreur
-- [ ] `mypy src` : 0 erreur
-- [ ] `pytest` : tous les tests passent en local sur CPU
+- [ ] Chaque notebook du sprint s'exécute de bout en bout sur Colab, sorties enregistrées dans le `.ipynb`
 - [ ] Aucune logique dans les notebooks au-delà de l'appel aux fonctions et de l'affichage
 - [ ] Aucune valeur d'expérience en dur hors de `configs/`
 - [ ] Toutes les expériences sont rejouables à partir de leur `config.yaml` et du commit de leur `run_card.json`
@@ -562,9 +553,6 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 ```bash
 # Colab (figées au Sprint 1 dans requirements-colab.txt)
 pip install transformers datasets evaluate peft accelerate rouge_score bert_score pyyaml scikit-learn
-
-# Local, vérification sur CPU (.venv)
-pip install -e ".[dev]"   # torch CPU, transformers, datasets, evaluate, peft, rouge_score, pytest, ruff, mypy
 ```
 
 ---

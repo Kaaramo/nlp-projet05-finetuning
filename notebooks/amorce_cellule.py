@@ -1,4 +1,4 @@
-# Amorce de session : identique dans tous les notebooks (vérifié par tests/test_notebooks.py)
+# Amorce de session : identique dans tous les notebooks (texte de référence : notebooks/amorce_cellule.py)
 import getpass
 import os
 import subprocess

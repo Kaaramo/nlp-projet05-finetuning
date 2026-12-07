@@ -2,6 +2,8 @@
 
 > **Pour l'exécutant :** sous-skill requis : `superpowers:executing-plans` (ou `superpowers:subagent-driven-development`). Les étapes utilisent des cases `- [ ]`. Cycle adapté aux règles du projet : chaque tâche écrit son code **et** ses tests, se marque « écrite, non testée » dans `tasks/todo.md` et se commite ; **aucun test ne tourne avant la Tâche 8**, qui vérifie tout le lot d'un seul bloc.
 
+> **Révision du 07/12/2026, décidée par Karamo :** projet académique, donc pas de tests. Les étapes d'écriture de tests, la Tâche 5 (fixtures) et la Tâche 8 (vérification locale) sont retirées ; la preuve du sprint est l'exécution du notebook 00 sur Colab (Tâche 9).
+
 **Goal :** prouver que la chaîne VS Code, Colab, GitHub privé et Drive fonctionne, avec un paquet `dialsum` qui lit et valide les configurations d'expérience.
 
 **Architecture :** paquet Python `src/dialsum` installé en mode éditable, sans logique dans les notebooks. Une cellule d'amorce canonique (`notebooks/amorce_cellule.py`), recopiée à l'identique en tête de chaque notebook, monte Drive, clone le dépôt privé avec un jeton saisi à la main, installe les dépendances et appelle `dialsum.colab.prepare_session`. La vérification locale tourne sur CPU avec un T5 miniature.

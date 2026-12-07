@@ -5,7 +5,7 @@
 
 ## Pourquoi cinq sprints
 
-Le découpage suit trois contraintes. Chaque sprint doit se vérifier d'un seul bloc : un lot de code, une passe ruff + mypy + pytest en local, puis l'exécution de son notebook sur Colab. Chaque sprint ne doit dépendre que de sprints déjà terminés. Et le risque le plus incertain passe en premier : la chaîne VS Code, Colab, GitHub privé et Drive n'a jamais tourné, donc elle est prouvée seule avant que la moindre expérience en dépende.
+Le découpage suit trois contraintes. Chaque sprint se prouve par l'exécution de son notebook sur Colab (projet académique : pas de suite de tests). Chaque sprint ne doit dépendre que de sprints déjà terminés. Et le risque le plus incertain passe en premier : la chaîne VS Code, Colab, GitHub privé et Drive n'a jamais tourné, donc elle est prouvée seule avant que la moindre expérience en dépende.
 
 Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même code d'entraînement (une option `method`) et le même protocole : ils forment un seul sprint, sinon le second ne ferait que rejouer le premier avec un paramètre. À l'inverse, l'évaluation finale et le rapport sont séparés, parce que la notation humaine en aveugle doit être terminée avant d'écrire la moindre conclusion.
 
@@ -21,12 +21,11 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 
 1. Plan d'implémentation avec `superpowers:writing-plans`, dans `docs/superpowers/plans/2026-MM-JJ-sprint-N-{sujet}.md`.
 2. `tasks/todo.md` réécrit pour le sprint, cases cochées au fil de l'eau.
-3. Écriture de tout le lot : code et tests de chaque tâche, marqués « écrite, non testée », commit local par tâche.
-4. Vérification d'un seul bloc en local : `ruff check .`, `mypy src`, `pytest`.
-5. Poussée sur GitHub, sur demande écrite de Karamo.
-6. Exécution du notebook du sprint sur Colab par Karamo, sorties enregistrées (Ctrl+S).
-7. Lecture des résultats sur Drive, export des petits fichiers vers `results/sprintN/`, décisions au journal, leçons dans `tasks/lessons.md`.
-8. Prompt de reprise du sprint suivant, donné en entier, à coller dans une conversation neuve.
+3. Écriture de tout le lot, commit local par tâche.
+4. Poussée sur GitHub, sur demande écrite de Karamo.
+5. Exécution du notebook du sprint sur Colab par Karamo, sorties enregistrées (Ctrl+S).
+6. Lecture des résultats sur Drive, export des petits fichiers vers `results/sprintN/`, décisions au journal, leçons dans `tasks/lessons.md`.
+7. Prompt de reprise du sprint suivant, donné en entier, à coller dans une conversation neuve.
 
 ---
 
@@ -36,12 +35,11 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 
 **Ce qui est construit.**
 
-- Le dépôt GitHub privé `Kaaramo/nlp-projet05-finetuning` (création annoncée puis faite avec ton accord), `.gitignore`, `pyproject.toml` (paquet `dialsum`, ruff, mypy, pytest).
+- Le dépôt GitHub privé `Kaaramo/nlp-projet05-finetuning` (création annoncée puis faite avec ton accord), `.gitignore`, `pyproject.toml` (paquet `dialsum`).
 - `src/dialsum/config.py` : dataclasses et `load_config` avec ses refus.
 - `src/dialsum/paths.py` : racine Drive, dossiers de runs.
 - `src/dialsum/env.py` : `session_card()`, `seed_everything()`, carte d'environnement d'un run.
 - `notebooks/_setup.py` et la cellule d'amorce ; `00_verification_colab.ipynb` réécrit pour l'utiliser.
-- `requirements-dev.txt`, `.venv` local avec torch CPU, et `tests/conftest.py` avec le T5 miniature et un jeu synthétique de 12 dialogues.
 - `configs/generation.yaml`, `configs/baseline.yaml`.
 - `docs/decisions.md` complété, `README.md` (squelette : installation, amorce).
 
@@ -49,7 +47,6 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 
 **Terminé quand.**
 
-- ruff, mypy et pytest passent en local.
 - La carte de session s'affiche sur le T4 avec le commit cloné.
 - Le dossier `MyDrive/nlp-projet05/` existe avec `runs/`, `cache/`, `human_eval/`.
 - `requirements-colab.txt` fige les versions relevées sur le noyau.
