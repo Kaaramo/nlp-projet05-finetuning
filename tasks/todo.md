@@ -8,7 +8,7 @@ Plan : `docs/superpowers/plans/2026-12-07-sprint-1-socle.md` (révisé : tests r
 - [x] Tâche 4 : environnement, carte de session, préparation Colab
 - [x] Tâche 5 : fixtures de test partagées (retirée avec les tests)
 - [x] Tâche 6 : cellule d'amorce et notebook 00
-- [ ] Tâche 7 : dépôt GitHub privé et poussée (accord requis)
+- [x] Tâche 7 : dépôt GitHub privé et poussée (créé et poussé le 07/12/2026, PRIVATE)
 - [x] Tâche 8 : vérification locale (retirée : projet académique)
 - [ ] Tâche 9 : exécution du notebook 00 sur Colab et clôture
 
