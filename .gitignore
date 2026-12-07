@@ -16,3 +16,4 @@ cache/
 
 # Atelier local
 .superpowers/
+!modeles/lora-100-s42/adapter_model.safetensors
