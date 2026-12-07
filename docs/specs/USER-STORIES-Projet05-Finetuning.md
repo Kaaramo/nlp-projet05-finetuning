@@ -10,7 +10,7 @@
 
 Karamo est en troisième année de BDAI. Le projet 05 du cours de NLP lui demande de prendre un petit modèle de langue, de lui apprendre à résumer des conversations, puis de dire honnêtement si ça a servi à quelque chose. Le piège est connu : un modèle affiné écrit des résumés plus fluides, ROUGE monte de quelques points, et on conclut trop vite. Or un résumé fluide peut dire que Tom a accepté ce que Jane a refusé.
 
-Karamo n'a pas de carte graphique sur son PC. Il travaille dans VS Code, branché sur un serveur Colab avec un GPU T4 qui disparaît dès que la session se ferme. Son code vit dans un dépôt GitHub public, ses modèles et ses résultats dans un dossier Google Drive. Chaque session commence donc à vide, et chaque expérience doit pouvoir être rejouée telle quelle.
+Karamo n'a pas de carte graphique sur son PC. Il travaille dans Google Colab, sur une machine avec un GPU T4 qui disparaît dès que la session se ferme. Son code vit dans un dépôt GitHub public, ses modèles et ses résultats dans un dossier Google Drive. Chaque session commence donc à vide, et chaque expérience doit pouvoir être rejouée telle quelle.
 
 Derrière lui, il y a le correcteur. Il lira un rapport court, ouvrira peut-être le dépôt, relancera une expérience. Il ne cherche pas un gros score ; il cherche un raisonnement qu'on peut suivre et des preuves qu'on peut vérifier.
 
@@ -34,9 +34,9 @@ Avant de toucher au moindre poids, Karamo doit savoir sur quoi il travaille : un
 
 **Scénario :**
 
-Mardi soir, Karamo ouvre `01_donnees_et_baseline.ipynb` dans VS Code et choisit son serveur Colab GPU. Il lance la première cellule. Une fenêtre lui demande d'autoriser Drive ; il accepte. Le dépôt se clone, `pip` installe les versions figées. Moins de deux minutes plus tard, la carte de session apparaît : « GPU : Tesla T4, 15,0 Go », les versions de torch, transformers, peft, et le commit `a3f9c21` cloné. Il pense : « Je sais exactement sur quoi tourne ce que je vais mesurer. »
+Mardi soir, Karamo ouvre `01_donnees_et_baseline.ipynb` dans Colab depuis GitHub et choisit un GPU T4. Il lance la première cellule. Une fenêtre lui demande d'autoriser Drive ; il accepte. Le dépôt se clone, `pip` installe les versions figées. Moins de deux minutes plus tard, la carte de session apparaît : « GPU : Tesla T4, 15,0 Go », les versions de torch, transformers, peft, et le commit `a3f9c21` cloné. Il pense : « Je sais exactement sur quoi tourne ce que je vais mesurer. »
 
-Une autre fois, il a créé le serveur sans GPU par erreur. La cellule s'arrête net : « Aucun GPU CUDA : recrée le serveur Colab avec un GPU (Select Kernel > Colab > New Colab Server > GPU). »
+Une autre fois, il a oublié de choisir le GPU. La cellule s'arrête net : « Aucun GPU CUDA : passe la session sur un GPU T4 (Exécution > Modifier le type d'exécution > GPU T4). »
 
 **Critères d'acceptation :**
 
@@ -322,7 +322,7 @@ Karamo teste LoRA : figer le modèle, n'entraîner que de petites matrices ajout
 
 **Scénario :**
 
-Les `resources.json` des deux runs sont lus et alignés. Le fine-tuning complet a pris plus de temps et plus de mémoire de pointe que LoRA ; son modèle sauvegardé fait environ 300 Mo contre quelques Mo pour l'adaptateur. Le débit d'inférence est mesuré sur les 200 mêmes dialogues. Une seule colonne porte la mention « estimé » : les unités de calcul Colab, relevées à la main dans la barre d'état de VS Code.
+Les `resources.json` des deux runs sont lus et alignés. Le fine-tuning complet a pris plus de temps et plus de mémoire de pointe que LoRA ; son modèle sauvegardé fait environ 300 Mo contre quelques Mo pour l'adaptateur. Le débit d'inférence est mesuré sur les 200 mêmes dialogues. Une seule colonne porte la mention « estimé » : les unités de calcul Colab, relevées à la main dans Colab.
 
 **Critères d'acceptation :**
 

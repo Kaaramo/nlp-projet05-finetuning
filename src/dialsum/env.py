@@ -26,8 +26,8 @@ PINNED_PACKAGES = (
     "scikit-learn",
 )
 NO_GPU_MESSAGE = (
-    "Aucun GPU CUDA : recrée le serveur Colab avec un GPU "
-    "(Select Kernel > Colab > New Colab Server > GPU)."
+    "Aucun GPU CUDA : passe la session sur un GPU T4 "
+    "(Exécution > Modifier le type d'exécution > GPU T4)."
 )
 _LABEL_WIDTH = 12
 

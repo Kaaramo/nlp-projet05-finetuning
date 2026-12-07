@@ -52,7 +52,7 @@ Deux regroupements comptent. Le fine-tuning complet et LoRA partagent le même c
 - `requirements-colab.txt` fige les versions relevées sur le noyau.
 - Un serveur sans GPU donne le message d'erreur prévu (vérifié une fois).
 
-**Risque principal.** Le montage de Drive par l'extension VS Code. S'il échoue, on le constate, on l'écrit au journal et on bascule sur l'écriture des résultats dans `/content` avec un export manuel de fin de session, avant d'aller plus loin.
+**Risque principal (levé le 07/12/2026).** Le montage de Drive : il échoue dans l'extension VS Code, il marche dans Colab sur le navigateur. Repli prévu s'il avait échoué partout : écriture des résultats dans `/content` avec un export manuel de fin de session, avant d'aller plus loin.
 
 ---
 

@@ -1,10 +1,11 @@
-# torch est celui du noyau Colab : ne pas l'ajouter ici.
-transformers
-datasets
-evaluate
-peft
-accelerate
-rouge_score
-bert_score
-pyyaml
-scikit-learn
+# torch est celui du noyau Colab : ne pas l'ajouter ici (2.14.1 relevé le 07/12/2026).
+# Versions relevées sur le noyau Colab le 07/12/2026 (notebook 00).
+accelerate==1.16.0
+bert_score==0.3.13
+datasets==4.8.5
+evaluate==0.4.6
+peft==0.22.0
+pyyaml==6.0.4
+rouge_score==0.1.2
+scikit-learn==1.6.1
+transformers==5.24.0

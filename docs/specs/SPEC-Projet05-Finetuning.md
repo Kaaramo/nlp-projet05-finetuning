@@ -65,7 +65,7 @@ Le détail de chaque sprint (ce qui est construit, ce que fait Karamo, quand il 
 
 Chaque sprint suit le cycle : plan d'implémentation, `tasks/todo.md`, écriture du lot, puis exécution des notebooks sur Colab GPU. Projet académique : pas de suite de tests ; la preuve est l'exécution des notebooks, sorties enregistrées. Les notebooks sont minces : ils appellent le paquet `dialsum` et affichent les résultats, ils ne contiennent pas de logique.
 
-**Persona principal :** Karamo, étudiant en BDAI3, qui conduit les expériences depuis VS Code sur un noyau Colab. **Persona secondaire :** le correcteur, qui relit le rapport et rejoue le code.
+**Persona principal :** Karamo, étudiant en BDAI3, qui conduit les expériences dans Google Colab, ouvert dans le navigateur. **Persona secondaire :** le correcteur, qui relit le rapport et rejoue le code.
 
 ---
 
@@ -95,7 +95,7 @@ Toute session commence par la même cellule, identique dans les quatre notebooks
 | Événement | Comportement attendu |
 |-----------|---------------------|
 | GPU présent | `session_card()` affiche le nom du GPU, sa mémoire, les versions de torch, transformers, datasets, evaluate, peft, accelerate, le commit git cloné |
-| Aucun GPU | `session_card()` lève `RuntimeError("Aucun GPU CUDA : recrée le serveur Colab avec un GPU (Select Kernel > Colab > New Colab Server > GPU).")` |
+| Aucun GPU | `session_card()` lève `RuntimeError("Aucun GPU CUDA : passe la session sur un GPU T4 (Exécution > Modifier le type d'exécution > GPU T4).")` |
 | Drive non monté | `dialsum.paths.drive_root()` lève `RuntimeError("Google Drive n'est pas monté sur /content/drive.")` |
 | Dossier projet sur Drive absent | `drive_root()` crée `MyDrive/nlp-projet05/` et ses sous-dossiers `runs/`, `cache/`, `human_eval/` |
 
@@ -432,7 +432,7 @@ Chaque run écrit `run_card.json` : commit git, versions des bibliothèques, GPU
 | peft | LoRA |
 | accelerate | requis par le Trainer |
 | pandas, matplotlib, scikit-learn, pyyaml | profil, figures, TF-IDF, configs |
-| Google Colab dans VS Code (extension `google.colab`), GPU T4 | exécution |
+| Google Colab dans le navigateur, notebooks ouverts depuis GitHub, GPU T4 | exécution |
 
 ---
 
@@ -560,7 +560,6 @@ pip install transformers datasets evaluate peft accelerate rouge_score bert_scor
 - **Guide Hugging Face de résumé** : `Seq2SeqTrainer`, `DataCollatorForSeq2Seq`, `text_target`
 - **PEFT** : `LoraConfig`, `get_peft_model`, `PeftModel.from_pretrained`
 - **Hu et al., LoRA** (2021) : principe de l'adaptation de rang faible
-- **Extension Colab pour VS Code** : guide utilisateur, https://github.com/googlecolab/colab-vscode/wiki/User-Guide
 - **User Stories** : `docs/specs/USER-STORIES-Projet05-Finetuning.md`
 
 ---
