@@ -11,6 +11,7 @@ Réglages communs : google/flan-t5-small, fp32, AdamW, batch 16, warmup 5 %, wei
 | ft-10-s43 | 1 235 | 8 | 3e-4 | 11,1 min | 6,73 Go | 8 | 32,03 | 46,09 | 21,53 | 38,40 |
 | ft-30-s42 | 3 704 | 5 | 3e-4 | 15,2 min | 6,73 Go | 3 | n.r. | 47,25 | 22,36 | 39,22 |
 | ft-30-s43 | 3 704 | 5 | 3e-4 | 17,7 min | 6,74 Go | 2 | 33,64 | 46,18 | 21,98 | 38,83 |
+| ft-100-s42 | 12 346 | 3 | 3e-4 | 26,1 min | 6,73 Go | 2 | 33,83 | 46,64 | 22,69 | 39,07 |
 
 ROUGE-L de validation (glouton) par époque :
 - ft-10-s42 : 32,98 ; 32,87 ; 33,98 ; 34,70 ; 34,43 ; 34,50 ; 34,09 ; 34,58 (plateau dès l'époque 4)
