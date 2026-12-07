@@ -1,0 +1,7 @@
+# Réglages de génération communs à tous les modèles et toutes les évaluations (SPEC §5.5).
+num_beams: 4
+max_new_tokens: 128
+no_repeat_ngram_size: 3
+length_penalty: 1.0
+early_stopping: true
+batch_size: 32

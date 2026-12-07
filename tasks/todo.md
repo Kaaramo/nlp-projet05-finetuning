@@ -3,7 +3,7 @@
 Plan : `docs/superpowers/plans/2026-12-07-sprint-1-socle.md`
 
 - [x] Tâche 1 : dépôt local et métadonnées (écrite, non testée)
-- [ ] Tâche 2 : configuration des expériences
+- [x] Tâche 2 : configuration des expériences (écrite, non testée)
 - [ ] Tâche 3 : chemins Drive et résultats
 - [ ] Tâche 4 : environnement, carte de session, préparation Colab
 - [ ] Tâche 5 : fixtures de test partagées
@@ -15,3 +15,5 @@ Plan : `docs/superpowers/plans/2026-12-07-sprint-1-socle.md`
 ## Décisions d'exécution
 
 (Écarts au plan décidés pendant l'exécution, avec leur motif.)
+- Tâche 2 : `config_to_dict` garde le bloc `generation` (trace du run) ; la relecture via `load_config` exige de le retirer, puisque ce bloc est refusé dans une config d'expérience. Coût si faux : un `config.yaml` de run ne se recharge pas tel quel, il faut un `pop`.
+- Tâche 2 : ajout de `.gitattributes` (`eol=lf`) : le dépôt est lu sur Colab (Linux) et le poste convertit en CRLF.

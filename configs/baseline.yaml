@@ -1,0 +1,3 @@
+# Modèle d'origine, sans entraînement (SPEC §5.5). Les autres valeurs sont celles par défaut.
+run_id: baseline
+method: baseline
